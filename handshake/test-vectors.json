@@ -1,0 +1,143 @@
+{
+  "commit_vectors": [
+    {
+      "commit_formula": "sha256(utf8(JCS({answer, salt, event_id, version})))",
+      "description": "最小構成（Lv0のみ回答、他は未回答＝フィールド省略）",
+      "expected_commit": "fbb484e439e7ed8d15721b97c1afa2f8cae661102bec54356d99a80f53fd569e",
+      "id": "commit-001",
+      "input": {
+        "answer": {
+          "Lv0": {
+            "want_to_be_closer": "want"
+          }
+        },
+        "event_id": "evt-test-001",
+        "salt": "00000000000000000000000000000000",
+        "version": "1.3.0"
+      },
+      "canonical_payload": "{\"answer\":{\"Lv0\":{\"want_to_be_closer\":\"want\"}},\"event_id\":\"evt-test-001\",\"salt\":\"00000000000000000000000000000000\",\"version\":\"1.3.0\"}"
+    },
+    {
+      "commit_formula": "sha256(utf8(JCS({answer, salt, event_id, version})))",
+      "description": "未回答と not_today の区別：未回答はフィールド省略、not_today は明示値。両者は異なる commit になること",
+      "expected_commit": "016564398c58043a057009256505f5707fa6267a015c49bc3eff480a20b9df3f",
+      "id": "commit-002",
+      "input": {
+        "answer": {
+          "Lv2": {
+            "kiss": "not_today"
+          }
+        },
+        "event_id": "evt-test-002",
+        "salt": "11111111111111111111111111111111",
+        "version": "1.3.0"
+      },
+      "canonical_payload": "{\"answer\":{\"Lv2\":{\"kiss\":\"not_today\"}},\"event_id\":\"evt-test-002\",\"salt\":\"11111111111111111111111111111111\",\"version\":\"1.3.0\"}"
+    }
+  ],
+  "downgrade_vectors": [
+    {
+      "description": "ロック後の格下げは有効",
+      "expected": "accepted",
+      "from": "want",
+      "id": "downgrade-001",
+      "to": "not_today"
+    },
+    {
+      "description": "ロック後の格上げは仕様違反として弾く",
+      "expected": "rejected",
+      "from": "ask_in_moment",
+      "id": "downgrade-002",
+      "to": "want"
+    }
+  ],
+  "note": "相互運用テスト用の合成ベクタ。実在の利用者データは含まない。正規化は JCS (RFC 8785) 相当：キー辞書順、空白なし、UTF-8、UnicodeはNFC。commit = SHA-256( UTF-8( JCS({answer, salt, event_id, version}) ) ) の16進表記。",
+  "reveal_vectors": [
+    {
+      "a": {
+        "Lv3": {
+          "sexual_intimacy_gate": "welcome"
+        }
+      },
+      "b": {
+        "Lv3": {
+          "sexual_intimacy_gate": "ask_in_moment"
+        }
+      },
+      "description": "片方が ask_in_moment の場合、前向きとは表示しない",
+      "expected_display": {
+        "Lv3": "confirm_in_moment",
+        "Lv4": "locked"
+      },
+      "id": "reveal-001"
+    },
+    {
+      "a": {
+        "Lv2": {
+          "hold_hands": "want"
+        }
+      },
+      "b": {
+        "Lv2": {}
+      },
+      "description": "未回答は表示に一切現れない",
+      "expected_display": {},
+      "id": "reveal-002"
+    },
+    {
+      "a": {
+        "Lv1": {
+          "ending": "no_stayover"
+        }
+      },
+      "b": {
+        "Lv1": {}
+      },
+      "description": "片方の not_today は項目名のみ『今日はなし』として表示する",
+      "expected_display": {
+        "note": "Lv1 の stayover に関する項目が not_today 側の入力により表示されるケースは、Lv1 の選択型項目の仕様に従う。意向型項目での not_today 表示が本ベクタの主眼。"
+      },
+      "id": "reveal-003"
+    },
+    {
+      "a": {
+        "Lv2": {
+          "hug": "want"
+        }
+      },
+      "b": {
+        "Lv2": {
+          "hug": "welcome"
+        }
+      },
+      "description": "両者 want/welcome の場合のみ当該項目を『前向き』と表示する",
+      "expected_display": {
+        "Lv2.hug": "mutual_positive"
+      },
+      "id": "reveal-004"
+    },
+    {
+      "a": {
+        "Lv0": {
+          "want_to_be_closer": "want"
+        },
+        "Lv2": {
+          "hold_hands": "want",
+          "hug": "want",
+          "kiss": "want"
+        }
+      },
+      "b": {
+        "Lv0": {
+          "want_to_be_closer": "welcome"
+        }
+      },
+      "description": "全面前向き（?・×・未回答が皆無）の相手に対する警告フラグ",
+      "expected_display": {
+        "blanket_positive_warning_for": "b"
+      },
+      "id": "reveal-005"
+    }
+  ],
+  "version": "1.3.0"
+}

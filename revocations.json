@@ -1,0 +1,1 @@
+{"entries_format":{"revoked_release_keys":[{"key_id":"<鍵ID>","reason":"<理由>","revoked_at":"YYYY-MM-DD"}],"revoked_versions":[{"reason":"<理由>","revoked_at":"YYYY-MM-DD","version":"x.y.z"}]},"note":"失効したプロトコル版・リリース鍵の一覧。正本クライアントは握手時にこの一覧を参照し、該当する版との照合を自動で拒否する。ミラー間で同一内容を保つこと。","revoked_release_keys":[],"revoked_versions":[],"updated_at":"2026-12-29","version":"1.0.0"}

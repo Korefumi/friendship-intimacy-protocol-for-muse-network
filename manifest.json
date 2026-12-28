@@ -1,0 +1,108 @@
+{
+  "absent_features": [
+    "proof_of_placement",
+    "completion_certificate",
+    "partner_nudge_or_request",
+    "verification_service",
+    "export_or_share_of_reveal",
+    "attraction_auto_detection",
+    "health_data_collection",
+    "downgrade_reason_field"
+  ],
+  "audiences": {
+    "adults_only": true,
+    "unknown_age_max_level": "Lv2"
+  },
+  "handshake": {
+    "content_in_handshake": false,
+    "exchange_fields": [
+      "protocol_id",
+      "version",
+      "principles_hash"
+    ],
+    "interop_requires_principles_hash_match": true,
+    "opt_out_indistinguishable": true,
+    "per_pair_opt_out": true
+  },
+  "matching": {
+    "abort_burns_event": true,
+    "ciphertext_exchange": "atomic_via_relay",
+    "commit_exchange": "atomic_via_relay",
+    "commit_scheme": "sha256(utf8(JCS({answer, salt, event_id, version})))",
+    "content_signatures": "never",
+    "pair_budget": {
+      "enforced_by": "own_client",
+      "window_days": 30
+    },
+    "post_lock_changes": "monotonic_downgrade_only",
+    "post_reveal_key_disposal": [
+      "salt",
+      "session_keys",
+      "commit"
+    ],
+    "reconfirmation_required_before_commit": true,
+    "reveal_timing": "fixed_t_minus_24h"
+  },
+  "name": "Friendship & Intimacy Protocol for Muse Network",
+  "protocol_id": "friendship-intimacy-protocol",
+  "release": {
+    "note": "署名そのものは git タグ側に付ける。manifest 内に自己署名は入れない（自己言及になるため）。検証はタグ署名と下記フィンガープリントの照合で行う。",
+    "requires_multi_review": true,
+    "signature_type": "ssh-signed-git-tag",
+    "signing_key_fingerprint": "<署名鍵を作成後に記入: SHA256:... 形式>",
+    "signing_public_key_file": "release-signing-key.pub",
+    "tag": "v1.3.0"
+  },
+  "required_behaviors": [
+    "unanswered_is_invisible",
+    "no_partner_visible_status",
+    "duress_code_shows_empty_state",
+    "owner_only_instruction",
+    "delayed_screenshot_notification",
+    "viewer_side_watermark",
+    "segmented_reveal_display"
+  ],
+  "revocations": "revocations.json",
+  "short_name": "Friendship & Intimacy Protocol",
+  "skill": {
+    "entry": "skill/SKILL.md"
+  },
+  "spec": {
+    "canonical": "https://github.com/Korefumi/friendship-intimacy-protocol-for-muse-network",
+    "mirrors": [
+      "https://gitlab.com/Korefumi/friendship-intimacy-protocol-for-muse-network"
+    ],
+    "principles_file": "PRINCIPLES.md",
+    "principles_hash": {
+      "algorithm": "sha256",
+      "value": "3dc93847fc7751a497272a490363c12f1e915c3a06399bf5f9a611deb68ddfc4"
+    },
+    "spec_file": "SPEC.md"
+  },
+  "status": "draft",
+  "template": {
+    "levels": [
+      "Lv0",
+      "Lv1",
+      "Lv2",
+      "Lv3",
+      "Lv4"
+    ],
+    "lv4_default_view": "bundled",
+    "schema": "template/schema.json",
+    "schema_hash": "c4698327743025544f93a2fd771ba2037e2043d5c7c856a7b1e58dfefa1e4509",
+    "vocab_packs": [
+      {
+        "file": "template/vocab.ja.json",
+        "lang": "ja",
+        "safety_terms_locked": true
+      },
+      {
+        "file": "template/vocab.en.json",
+        "lang": "en",
+        "safety_terms_locked": true
+      }
+    ]
+  },
+  "version": "1.3.0"
+}
