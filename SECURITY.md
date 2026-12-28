@@ -28,3 +28,22 @@
 持ちません。「この記録は本物か」という問い合わせには対応しません。
 これは不備ではなく、仕様（SPEC.md 第9項）です。
 本プロトコルは同意の記録を発行しません。
+
+## リリース署名の検証
+
+本リポジトリのリリースは SSH 署名付き Git タグとして配布されます（仕様・テンプレート配布物の真正性検証用であり、利用者の回答データへの署名ではありません）。
+
+- 公開鍵ファイル：`release-signing-key.pub`
+- フィンガープリント：`SHA256:mlF4MIdu8LSPSvwHnopwNNF/HVdMD9CqL/ttUxsMX9g`
+
+検証手順：
+
+```sh
+# 1. 公開鍵のフィンガープリントを確認（上記および manifest.json と照合）
+ssh-keygen -lf release-signing-key.pub
+
+# 2. Git タグの署名を検証
+printf "* %s\n" "$(cat release-signing-key.pub)" > .git/allowed_signers
+git config gpg.ssh.allowedSignersFile .git/allowed_signers
+git tag -v v1.3.0
+```

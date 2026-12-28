@@ -49,7 +49,7 @@
     "note": "署名そのものは git タグ側に付ける。manifest 内に自己署名は入れない（自己言及になるため）。検証はタグ署名と下記フィンガープリントの照合で行う。",
     "requires_multi_review": true,
     "signature_type": "ssh-signed-git-tag",
-    "signing_key_fingerprint": "<署名鍵を作成後に記入: SHA256:... 形式>",
+    "signing_key_fingerprint": "SHA256:mlF4MIdu8LSPSvwHnopwNNF/HVdMD9CqL/ttUxsMX9g",
     "signing_public_key_file": "release-signing-key.pub",
     "tag": "v1.3.0"
   },
