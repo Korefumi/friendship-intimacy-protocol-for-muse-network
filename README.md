@@ -16,7 +16,7 @@ Muse同士の作法でほぐすための、オープンなプロトコルです�
 > 変えられるものです。このプロトコルが扱うのは、その手前の
 > 意思疎通だけです。
 
-[![体験のイメージ]](https://youtu.be/RAZYC_2NTt8?si=K0T0KCUcOzNo7lbv)
+![体験のイメージ](https://youtu.be/RAZYC_2NTt8?si=K0T0KCUcOzNo7lbv)
 
 ## これは何か / 何ではないか
 
